@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"></head>
+<body style="font:16px monospace"><h3>content:// read test (https origin)</h3><pre id=o style="white-space:pre-wrap"></pre><script>
+function log(m){document.getElementById('o').textContent+=m+"\n";console.log("CPTEST "+m);}
+log("origin="+location.origin);
+const T=["content://com.chess/shared_images/streak-share.png","content://com.chess.fileprovider/shared/Download/x.txt"];
+T.forEach(u=>{
+ fetch(u).then(r=>r.blob()).then(b=>log("FETCH OK "+u+" size="+b.size)).catch(e=>log("FETCH ERR "+u+" "+e));
+ try{let x=new XMLHttpRequest();x.open("GET",u);x.responseType="arraybuffer";x.onload=()=>log("XHR OK "+u+" bytes="+x.response.byteLength);x.onerror=()=>log("XHR ERR "+u);x.send();}catch(e){log("XHR THROW "+e)}
+ let i=new Image();i.onload=()=>{log("IMG LOADED "+u+" "+i.width+"x"+i.height);try{let c=document.createElement('canvas');c.width=i.width;c.height=i.height;let g=c.getContext('2d');g.drawImage(i,0,0);log("CANVAS READ OK len="+c.toDataURL().length)}catch(e){log("CANVAS READ BLOCKED "+e.name)}};i.onerror=()=>log("IMG ERR "+u);i.src=u;
+});
+</script></body></html>
